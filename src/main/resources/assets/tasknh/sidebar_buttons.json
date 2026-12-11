@@ -1,0 +1,8 @@
+{
+  "open_gui": {
+    "group": "serverutilities:util",
+    "icon": "tasknh:textures/sidebar_icon.png",
+    "x": 180,
+    "click": "custom:tasknh:open_gui"
+  }
+}

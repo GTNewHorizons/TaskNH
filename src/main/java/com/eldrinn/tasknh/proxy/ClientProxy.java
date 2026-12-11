@@ -61,6 +61,10 @@ public class ClientProxy extends CommonProxy {
             && cpw.mods.fml.common.Loader.isModLoaded("blockrenderer6343")) {
             com.eldrinn.tasknh.integration.MultiblockTaskIntegration.register();
         }
+        // Checked here rather than in the integration class, so that class never loads without ServerUtilities.
+        if (cpw.mods.fml.common.Loader.isModLoaded("serverutilities")) {
+            com.eldrinn.tasknh.integration.ServerUtilitiesSidebarButton.registerClickEvent();
+        }
     }
 
     @Override
