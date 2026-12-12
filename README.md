@@ -48,7 +48,8 @@ BetterQuesting is only required for the quest context menu entry. Older BetterQu
 
 BlockRenderer6343 is only required for the multiblock button, which also needs NEI. Set the preview's Layer to All before pressing it, since a single layer lists only its own parts.
 
-ServerUtilities adds rank-based permissions and a sidebar button for TaskNH. Without it, `reload`, `export` and `import` require OP and every other subcommand is open to all players.
+ServerUtilities adds rank-based permissions and a sidebar button for TaskNH within the player's inventory.
+Without it, `reload`, `export` and `import` require OP and every other subcommand is open to all players.
 
 ## Installation
 
