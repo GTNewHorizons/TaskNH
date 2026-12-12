@@ -8,9 +8,11 @@ import org.lwjgl.input.Keyboard;
 import com.eldrinn.tasknh.cache.TaskNHClientCache;
 import com.eldrinn.tasknh.gui.TaskNHGui;
 import com.eldrinn.tasknh.hud.HudRenderer;
+import com.eldrinn.tasknh.integration.ServerUtilitiesSidebarButton;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
@@ -44,12 +46,12 @@ public class ClientProxy extends CommonProxy {
             .bus()
             .register(this);
         MinecraftForge.EVENT_BUS.register(new HudRenderer());
-        if (cpw.mods.fml.common.Loader.isModLoaded("dashboard")) {
+        if (Loader.isModLoaded("dashboard")) {
             com.eldrinn.tasknh.hud.DashboardHud.register();
         }
         MinecraftForge.EVENT_BUS.register(this); // theme reloads are posted on the Forge bus
         TaskNHClientCache.loadConfig();
-        if (cpw.mods.fml.common.Loader.isModLoaded("navigator")) {
+        if (Loader.isModLoaded("navigator")) {
             com.gtnewhorizons.navigator.api.NavigatorApi
                 .registerLayerManager(com.eldrinn.tasknh.navigator.TaskLayerManager.INSTANCE);
         }
@@ -57,9 +59,12 @@ public class ClientProxy extends CommonProxy {
             com.eldrinn.tasknh.integration.BetterQuestingIntegration.register();
         }
         // Checked here rather than in the integration class, so that class never loads without the mods it uses.
-        if (com.cleanroommc.modularui.ModularUI.Mods.NEI.isLoaded()
-            && cpw.mods.fml.common.Loader.isModLoaded("blockrenderer6343")) {
+        if (com.cleanroommc.modularui.ModularUI.Mods.NEI.isLoaded() && Loader.isModLoaded("blockrenderer6343")) {
             com.eldrinn.tasknh.integration.MultiblockTaskIntegration.register();
+        }
+        // Checked here rather than in the integration class, so that class never loads without ServerUtilities.
+        if (Loader.isModLoaded("serverutilities")) {
+            ServerUtilitiesSidebarButton.registerClickEvent();
         }
     }
 
