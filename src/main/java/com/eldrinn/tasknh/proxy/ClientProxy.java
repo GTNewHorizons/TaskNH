@@ -52,8 +52,7 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(this); // theme reloads are posted on the Forge bus
         TaskNHClientCache.loadConfig();
         if (Loader.isModLoaded("navigator")) {
-            com.gtnewhorizons.navigator.api.NavigatorApi
-                .registerLayerManager(com.eldrinn.tasknh.navigator.TaskLayerManager.INSTANCE);
+            com.eldrinn.tasknh.navigator.NavigatorIntegration.register();
         }
         if (com.eldrinn.tasknh.integration.BQIntegration.isAvailable()) {
             com.eldrinn.tasknh.integration.BetterQuestingIntegration.register();
