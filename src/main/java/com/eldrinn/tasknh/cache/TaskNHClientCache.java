@@ -80,7 +80,7 @@ public class TaskNHClientCache {
         pendingEdit = null;
         pendingDelete = null;
         if (cpw.mods.fml.common.Loader.isModLoaded("navigator")) {
-            com.eldrinn.tasknh.navigator.TaskLayerManager.INSTANCE.refreshFromCache(tasks.values());
+            com.eldrinn.tasknh.navigator.NavigatorIntegration.refreshFromCache(tasks.values());
         }
     }
 
@@ -110,7 +110,7 @@ public class TaskNHClientCache {
             if (t.parentId != null && tasks.containsKey(t.parentId)) pinConfig.unpin(t.id);
         }
         if (cpw.mods.fml.common.Loader.isModLoaded("navigator")) {
-            com.eldrinn.tasknh.navigator.TaskLayerManager.INSTANCE.refreshFromCache(tasks.values());
+            com.eldrinn.tasknh.navigator.NavigatorIntegration.refreshFromCache(tasks.values());
         }
     }
 
